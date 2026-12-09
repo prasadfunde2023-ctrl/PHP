@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Information Management</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            margin: 40px;
+        }
+        .container {
+            max-width: 600px;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        h2 {
+            color: #333;
+            border-bottom: 2px solid #007BFF;
+            padding-bottom: 5px;
+        }
+        p {
+            font-size: 16px;
+            color: #444;
+        }
+        .box {
+            background: #eef6ff;
+            padding: 10px;
+            border-left: 4px solid #007BFF;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <?php
+    $student = [
+        "Roll_No" => 101,
+        "Name" => "Rahul Sharma",
+        "Department" => "Computer Engineering",
+        "Semester" => 4,
+        "Percentage" => 78.5
+    ];
+
+    echo "<h2>1. All Student Details</h2>";
+    echo "<div class='box'>";
+    foreach ($student as $key => $value) {
+        echo "<p><strong>$key:</strong> $value</p>";
+    }
+    echo "</div>";
+
+    echo "<h2>2. Specific Student Info</h2>";
+    echo "<div class='box'>";
+    echo "<p><strong>Name:</strong> " . $student["Name"] . "</p>";
+    echo "<p><strong>Department:</strong> " . $student["Department"] . "</p>";
+    echo "</div>";
+
+    echo "<h2>3. Percentage Check</h2>";
+    echo "<div class='box'>";
+    if ($student["Percentage"] > 75) {
+        echo "<p>Result: Distinction! Percentage (" . $student["Percentage"] . "%) is above 75%.</p>";
+    } else {
+        echo "<p>Result: Percentage (" . $student["Percentage"] . "%) is 75% or below.</p>";
+    }
+    echo "</div>";
+
+    $student["Semester"] = 5;
+    $student["Percentage"] = 82.0;
+
+    echo "<h2>4. Updated Student Information</h2>";
+    echo "<div class='box'>";
+    foreach ($student as $key => $value) {
+        echo "<p><strong>$key:</strong> $value</p>";
+    }
+    echo "</div>";
+    ?>
+</div>
+
+</body>
+</html>
